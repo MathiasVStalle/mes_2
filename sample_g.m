@@ -1,4 +1,7 @@
-function X = sample_g(num_samples, x_points, y_points)
+function X = sample_g(num_samples, f_handle, df_handle)
+    x_points = [-10, -4.5, -1, 0, 1, 4.5, 10];
+    y_points = g_eval(x_points, f_handle, df_handle);
+
     widths = diff(x_points);
     slopes = diff(y_points) ./ widths;
 
