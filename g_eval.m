@@ -6,7 +6,7 @@ function y = g_eval(x, f_handle, df_handle)
         y_points(i) = f_handle(x_points(i));
     end
 
-    % Raaklijn / overgang bij -1 en 0
+    % Raaklijn
     rico = df_handle(-1);
     y0 = f_handle(-1) + rico * (0 - (-1));
     y_points(4) = y0;

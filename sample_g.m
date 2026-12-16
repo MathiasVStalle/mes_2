@@ -13,7 +13,7 @@ function X = sample_g(num_samples, f_handle, df_handle)
     U = rand(1, num_samples);
     [~, ~, interval_idx] = histcounts(U, C);
 
-    % Los de inversie op voor elke sample (voor elk interval)
+    % Los de inversie op voor elke sample
     X = zeros(1, num_samples);
     for k = 1:num_samples
         u = U(k);
@@ -24,12 +24,12 @@ function X = sample_g(num_samples, f_handle, df_handle)
         slope = slopes(idx);
         C_start = C(idx);
         
-        rem = A_tot * (u - C_start);
+        rest = A_tot * (u - C_start);
         
-        % Kwadratisch segment
-        disc = y_start^2 + 2 * slope * rem;
-        dX = (-y_start + sqrt(disc)) / slope;
+        % Kwadratisch segment (slope*dx^2/2 + y_start*dx = rest)
+        disc = y_start^2 + 2 * slope * rest;
+        dx = (-y_start + sqrt(disc)) / slope;
         
-        X(k) = x_start + dX;
+        X(k) = x_start + dx;
     end
 end
